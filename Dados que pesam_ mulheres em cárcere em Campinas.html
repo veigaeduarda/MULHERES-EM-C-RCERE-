@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dados que pesam: mulheres em cárcere em Campinas</title>
+<style>
+:root{--bg:#f2f2f2;--card:#fff;--tx:#1a1a1a;--mut:#555;--ac:#ff7a1f;--ac2:#8e44ad;--bd:#ccc;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2b2b2b;--card:#3a3a3a;--tx:#f5f5f5;--mut:#bbb;--bd:#666}}
+:root[data-theme="dark"]{--bg:#2b2b2b;--card:#3a3a3a;--tx:#f5f5f5;--mut:#bbb;--bd:#666}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--tx);font-family:Poppins,system-ui,-apple-system,Segoe UI,sans-serif;line-height:1.5}
+main{max-width:640px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:1.6rem;margin:.2em 0;text-transform:uppercase;letter-spacing:.02em}
+.tag{font-size:.75rem;letter-spacing:.15em;color:var(--mut);text-transform:uppercase}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:18px;margin:14px 0}
+.bar{height:6px;background:var(--bd);border-radius:4px;overflow:hidden;margin:8px 0 16px}
+.bar i{display:block;height:100%;background:var(--ac);transition:width .3s}
+button{font:inherit;background:var(--ac);color:#111;border:0;border-radius:999px;padding:10px 20px;font-weight:600;cursor:pointer}
+button.alt{background:transparent;color:var(--tx);border:1px solid var(--bd);display:block;width:100%;text-align:left;border-radius:12px;margin:8px 0;font-weight:500}
+button.alt:hover{border-color:var(--ac)}
+button.ok{border-color:var(--ac);background:rgba(255,122,31,.15)}
+input[type=range]{width:100%;accent-color:var(--ac)}
+.big{font-size:2.4rem;font-weight:800;color:var(--ac);line-height:1.1}
+.row{display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap}
+.mut{color:var(--mut);font-size:.9rem}
+.bars{margin:12px 0}
+.bars div{margin:6px 0;font-size:.85rem}
+.bars span{display:block;height:14px;border-radius:7px;margin-top:2px}
+.gridc{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;margin:12px 0}
+.gridc b{aspect-ratio:1;border-radius:3px;background:var(--ac2);cursor:pointer;transition:background .2s}
+.gridc b.v{background:var(--bd)}
+.pg{display:grid;grid-template-columns:repeat(23,1fr);gap:2px;margin:12px 0}
+.pg i{--c:var(--bd);aspect-ratio:3/4;transition:background .4s;background:radial-gradient(circle at 50% 28%,var(--c) 0 22%,transparent 24%),radial-gradient(ellipse at 50% 100%,var(--c) 0 46%,transparent 48%)}
+.pg i.on{--c:var(--ac)}
+.pg i.z{--c:var(--mut)}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+var Q=[
+{t:"Das 523 mulheres presas em 2025/2, que percentual tem pelo menos um filho?",v:84.13,u:"%",max:100,n:"440 das 523 mulheres."},
+{t:"Que percentual não concluiu o ensino médio?",v:63.14,u:"%",max:100,n:"Havia 101 com ensino médio incompleto e nenhuma participação registrada nessa modalidade."},
+{t:"Que percentual cumpre pena superior a 4 anos?",v:87.38,u:"%",max:100,n:"Dado de 2025/2."},
+{t:"Quanto a população da unidade cresceu entre 2023/2 e 2025/2?",v:117.92,u:"%",max:200,n:"Mais que dobrou em dois anos: de 240 para 523 mulheres."},
+{t:"Das 523 mulheres, quantas receberam visitas em 2025/2?",v:201,u:" mulheres",max:523,n:"323 tinham visitantes cadastrados e 201 receberam visita."}
+];
+var S=[
+{h:"1. Ela chega",p:"Você é uma entre 523 mulheres na Penitenciária Feminina de Campinas, em 2025/2. Quantas dessas mulheres têm filhos?",o:["Cerca de metade","Cerca de 3 em cada 4","Mais de 8 em cada 10"],c:2,r:"84,13% têm pelo menos um filho. Mais de 8 em cada 10 são mães."},
+{h:"2. A gravidez e o parto",p:"Entre 2017 e 2020 houve gestantes ou parturientes nos 8 levantamentos semestrais. A unidade declarava ter celas adequadas para gestantes?",o:["Sim, sempre","Não, só passou a declarar em 2021/1","Nunca declarou"],c:1,r:"A infraestrutura só foi declarada a partir de 2021/1. Em nenhuma das 19 medições houve creche, berçário ou centro materno-infantil."},
+{h:"3. Depois do parto",p:"Nas respostas abertas do SISDEPEN, o que a unidade informa que acontece depois do parto?",o:["Mãe e bebê ficam na unidade","Há transferência para outro estabelecimento prisional","A mulher é solta"],c:1,r:"A unidade informa que realiza transferências após o parto. Em 2025/2, 93,87% das entradas (429 de 457) foram por transferência."},
+{h:"4. As visitas",p:"Se todas as 323 mulheres com visitantes cadastrados fossem mães, quantas mães ainda ficariam sem nenhum visitante cadastrado?",o:["Nenhuma","Pelo menos 117","Cerca de 20"],c:1,r:"440 mães − 323 com visitantes = pelo menos 117 mães sem visitante cadastrado. Só 201 mulheres receberam visita."},
+{h:"5. Estudo e trabalho",p:"Ela tem ensino médio incompleto. Que atividade de ensino médio os dados registram na unidade?",o:["Aulas regulares","Nenhuma participação registrada","Cursos técnicos"],c:1,r:"O ensino médio teve um único registro positivo em toda a série (2019/1). Entre as trabalhadoras, 70,10% recebem menos de ¾ do salário mínimo."}
+];
+var app=document.getElementById("app");
+var st={ph:0,i:0,sc:0,diffs:[]};
+function f(n){return String(n).replace(".",",")}
+function head(label,pct){return '<div class="tag">Feminismo de Dados · Campinas–SP</div><h1>Dados que pesam</h1><div class="mut">'+label+'</div><div class="bar"><i style="width:'+pct+'%"></i></div>'}
+function intro(){
+app.innerHTML=head("Dados do SISDEPEN, 2016/2 a 2025/2",0)+'<div class="card"><p>Dois desafios: <b>adivinhe o dado</b> e depois <b>percorra a linha do tempo de uma mãe</b> no cárcere.</p><p class="mut">A personagem é uma composição feita a partir de dados agregados da Penitenciária Feminina de Campinas. Não representa uma pessoa real.</p><button onclick="quiz()">Começar</button></div>'}
+function quiz(){
+var q=Q[st.i];
+app.innerHTML=head("Parte 1 · Adivinhe o dado · "+(st.i+1)+"/"+Q.length,(st.i/Q.length)*50)+'<div class="card"><p><b>'+q.t+'</b></p><div class="big" id="val">0'+q.u+'</div><input type="range" id="sl" min="0" max="'+q.max+'" step="'+(q.max>200?1:0.5)+'" value="0" oninput="document.getElementById(\'val\').textContent=f(this.value)+\''+q.u+'\'"><br><br><button onclick="reveal()">Revelar</button></div>'}
+function reveal(){
+var q=Q[st.i],g=parseFloat(document.getElementById("sl").value),d=Math.abs(g-q.v)/q.max;
+st.diffs.push(d);
+var m=Math.max(g,q.v);
+app.innerHTML=head("Parte 1 · Adivinhe o dado · "+(st.i+1)+"/"+Q.length,((st.i+1)/Q.length)*50)+'<div class="card"><p><b>'+q.t+'</b></p><div class="row"><span class="mut">Seu palpite</span><b>'+f(g)+q.u+'</b></div><div class="row"><span class="mut">Dado real</span><span class="big">'+f(q.v)+q.u+'</span></div><div class="bars"><div>Palpite<span style="width:'+(g/m*100)+'%;background:var(--bd)"></span></div><div>Real<span style="width:'+(q.v/m*100)+'%;background:var(--ac)"></span></div></div><p class="mut">'+q.n+'</p><button onclick="nextQ()">Continuar</button></div>'}
+function nextQ(){st.i++;if(st.i<Q.length)quiz();else{st.i=0;story0()}}
+function story0(){
+var avg=st.diffs.reduce(function(a,b){return a+b},0)/st.diffs.length;
+var msg=avg<0.1?"Você chegou perto dos dados.":avg<0.25?"Alguns dados te surpreenderam.":"Boa parte dos dados estava longe do que você imaginava. É isso que a invisibilidade faz.";
+app.innerHTML=head("Fim da parte 1",50)+'<div class="card"><p><b>'+msg+'</b></p><p>Agora, a parte 2: a linha do tempo de uma mãe. Em cada etapa, escolha o que você acha que os dados mostram.</p><button onclick="story()">Seguir a linha do tempo</button></div>'}
+function story(){
+var s=S[st.i];
+app.innerHTML=head("Parte 2 · Linha do tempo de uma mãe · "+(st.i+1)+"/"+S.length,50+(st.i/S.length)*50)+'<div class="card"><div class="tag">'+s.h+'</div><p>'+s.p+'</p>'+s.o.map(function(o,k){return '<button class="alt" onclick="ans('+k+')">'+o+'</button>'}).join("")+'</div>'}
+function ans(k){
+var s=S[st.i],ok=k==s.c;if(ok)st.sc++;
+app.innerHTML=head("Parte 2 · Linha do tempo de uma mãe · "+(st.i+1)+"/"+S.length,50+((st.i+1)/S.length)*50)+'<div class="card"><div class="tag">'+s.h+'</div><p>'+s.p+'</p>'+s.o.map(function(o,j){return '<button class="alt'+(j==s.c?' ok':'')+'" disabled>'+o+'</button>'}).join("")+'<p><b>'+(ok?"Você acertou. ":"Não era essa. ")+'</b>'+s.r+'</p><button onclick="nextS()">Continuar</button></div>'}
+function nextS(){st.i++;if(st.i<S.length)story();else pict(0)}
+var L=[{n:523,t:"Cada figura é uma mulher.",d:"É a população da Penitenciária Feminina de Campinas em 2025/2."},{n:440,t:"440 delas são mães.",d:"84,13% têm pelo menos um filho."},{n:323,t:"323 têm visitantes cadastrados.",d:"Mesmo que todas elas fossem mães, ao menos 117 mães ficariam sem nenhum visitante cadastrado."},{n:201,t:"201 receberam visita.",d:"Para as outras 322, não há registro de visita naquele semestre."}];
+function pict(k){var l=L[k],h="";for(var i=0;i<523;i++)h+='<i class="'+(k==0?'z':(i<l.n?'on':''))+'"></i>';
+app.innerHTML=head("Cada figura é uma mulher",100)+'<div class="card"><div class="big">'+l.n+'</div><p><b>'+l.t+'</b></p><div class="pg">'+h+'</div><p>'+l.d+'</p><p class="mut">Ilustração de quantidades: a posição de cada figura é arbitrária. Os dados são agregados e não identificam ninguém.</p><button onclick="'+(k<L.length-1?'pict('+(k+1)+')':'end()')+'">'+(k<L.length-1?'Continuar':'Ir para o final')+'</button></div>'}
+function end(){
+var h="";for(var i=0;i<100;i++)h+='<b onclick="this.classList.toggle(\'v\')"></b>';
+app.innerHTML=head("Fim",100)+'<div class="card"><p>Você acertou <b>'+st.sc+' de '+S.length+'</b> etapas da linha do tempo.</p><p><b>O que os dados não contam?</b></p><p>Na base do SISDEPEN, <b>70,26% das células estão vazias</b>. Toque nos quadrados para "apagar" a parte que ficou sem registro.</p><div class="gridc">'+h+'</div><p class="mut">Cada quadrado representa 1% das células. Os dados mostram que há mães, mas não mostram quem cuida dos filhos, como é a transferência para elas, nem o que elas dizem sobre isso.</p><button onclick="st={ph:0,i:0,sc:0,diffs:[]};intro()">Jogar de novo</button></div>';
+var c=document.querySelectorAll(".gridc b");for(var j=0;j<70;j++)c[j].classList.add("v")}
+intro();
+</script>
+</body>
+</html>
